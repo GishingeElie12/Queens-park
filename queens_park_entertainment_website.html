@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Queens Park Entertainment</title>
+  <meta name="description" content="Queens Park Entertainment — pools, kids slides, car rides, boat rides in the pool and family fun." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
+  <style>
+    :root{
+      --brand:#0b74d1; /* blue */
+      --accent:#ffb703; /* golden */
+      --dark:#0f1723;
+      --muted:#6b7280;
+      --bg:linear-gradient(180deg,#e6f3ff 0%, #ffffff 100%);
+      --card: rgba(255,255,255,0.9);
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 20px rgba(12,22,40,0.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; color:var(--dark);background:var(--bg);}
+    a{color:inherit;text-decoration:none}
+
+    /* container */
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{font-size:28px}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{padding:8px 12px;border-radius:8px;font-weight:600}
+    nav a.cta{background:var(--brand);color:white}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;padding:28px 0}
+    .hero-left h1{font-size:40px;margin:0 0 12px}
+    .hero-left p{color:var(--muted);margin:0 0 18px}
+    .buttons{display:flex;gap:12px}
+    button{cursor:pointer;padding:12px 18px;border-radius:10px;border:0;font-weight:700}
+    .btn-primary{background:var(--brand);color:white}
+    .btn-outline{background:transparent;border:2px solid var(--brand);color:var(--brand)}
+
+    .hero-card{background:var(--card);backdrop-filter: blur(6px);box-shadow:var(--shadow);border-radius:14px;padding:18px}
+    .hero-card img{width:100%;height:240px;object-fit:cover;border-radius:10px}
+    .stats{display:flex;gap:12px;margin-top:12px}
+    .stat{flex:1;text-align:center}
+    .stat strong{display:block;font-size:20px}
+
+    /* services */
+    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:30px 0}
+    .service{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);text-align:center}
+    .service h3{margin:12px 0 6px}
+    .service p{color:var(--muted);font-size:14px}
+
+    /* gallery */
+    .gallery{margin:26px 0}
+    .carousel{position:relative;overflow:hidden;border-radius:14px;box-shadow:var(--shadow)}
+    .slides{display:flex;transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+    .slide{min-width:100%;height:360px;object-fit:cover}
+    .controls{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 12px}
+    .control{background:rgba(255,255,255,0.8);border-radius:999px;padding:10px;cursor:pointer;box-shadow:0 4px 12px rgba(10,20,40,.08)}
+
+    /* features + booking */
+    .grid-2{display:grid;grid-template-columns:1fr 420px;gap:24px}
+    .feature{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);margin-bottom:12px}
+    form .field{display:flex;flex-direction:column;margin-bottom:10px}
+    input,textarea,select{padding:12px;border-radius:8px;border:1px solid #e6eef9;font-size:15px}
+    .book-btn{width:100%;padding:12px;border-radius:10px;border:0;font-weight:800;background:linear-gradient(90deg,var(--accent),#ff7b7b);color:#111}
+
+    footer{padding:28px 0;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero, .grid-2{grid-template-columns:1fr}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .hero-card img{height:200px}
+    }
+    @media (max-width:600px){
+      .services{grid-template-columns:1fr}
+      nav{display:none}
+      header{gap:10px}
+      .hero-left h1{font-size:28px}
+    }
+
+    /* little animations */
+    .pop{transform:translateY(6px);transition:transform .25s}
+    .pop:hover{transform:translateY(0)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">👑</div>
+        <div>
+          <div style="font-weight:800">Queens Park</div>
+          <div style="font-size:12px;color:var(--muted)">Entertainment</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#booking">Book Now</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Family fun, water thrills & unforgettable memories</h1>
+        <p>Queens Park Entertainment offers safe pools for kids, slides, mini car rides, and relaxing boat rides on our pool — perfect for birthday parties and family days out.</p>
+        <div class="buttons">
+          <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book a slot</button>
+          <button class="btn-outline" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">See gallery</button>
+        </div>
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <div style="display:flex;gap:8px;align-items:center">
+            <div style="width:10px;height:10px;background:var(--accent);border-radius:50%"></div>
+            <small style="color:var(--muted)">Open daily: 8:00 AM - 8:00 PM</small>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="family pool" />
+        <div class="stats">
+          <div class="stat"><strong>4</strong><small>Attractions</small></div>
+          <div class="stat"><strong>120+</strong><small>Visitors/day</small></div>
+          <div class="stat"><strong>5⭐</strong><small>Average rating</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="services">
+      <h2 style="margin:6px 0 12px">What we offer</h2>
+      <div class="services">
+        <div class="service pop">
+          <div style="font-size:30px">🏊‍♀️</div>
+          <h3>Pools for Kids</h3>
+          <p>Shallow, lifeguard-supervised pools designed for ages 2–12 with fun water features.</p>
+        </div>
+        <div class="service pop">
+          <div style="font-size:30px">💦</div>
+          <h3>Slides</h3>
+          <p>Multiple slides ranging from gentle to adventurous with soft landing pools.</p>
+        </div>
+        <div class="service pop">
+          <div style="font-size:30px">🚗</div>
+          <h3>Mini Car Rides</h3>
+          <p>Safe electric mini-car track for kids — parent-supervised and age appropriate.</p>
+        </div>
+        <div class="service pop">
+          <div style="font-size:30px">🛶</div>
+          <h3>Boat-in-Pool Rides</h3>
+          <p>Gentle boat rides for families to relax and enjoy the water together.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+      <h2 style="margin:6px 0 12px">Gallery</h2>
+      <div class="carousel" aria-label="Gallery carousel">
+        <div class="slides" id="slides">
+          <img class="slide" src="https://images.unsplash.com/photo-1505250469679-203ad9ced0cb?q=80&w=1600&auto=format&fit=crop&s=placeholder" alt="slide 1">
+          <img class="slide" src="https://images.unsplash.com/photo-1508186225533-d54b2b8af1f5?q=80&w=1600&auto=format&fit=crop&s=placeholder" alt="slide 2">
+          <img class="slide" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop&s=placeholder" alt="slide 3">
+        </div>
+        <div class="controls">
+          <div class="control" id="prev" aria-label="Previous">◀</div>
+          <div class="control" id="next" aria-label="Next">▶</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2" style="margin-top:20px">
+      <div>
+        <div class="feature">
+          <h3>Safety first</h3>
+          <p>All attractions monitored by certified lifeguards. Regular cleaning, life jackets available for children, and strict capacity limits to keep everyone safe.</p>
+        </div>
+        <div class="feature">
+          <h3>Party packages</h3>
+          <p>Birthday packages include reserved seating, cake table, a 2-hour attraction pass and a dedicated host to help you enjoy the day.</p>
+        </div>
+        <div class="feature">
+          <h3>Accessibility</h3>
+          <p>Ramps, lifeguard assistance, and accessible restrooms make Queens Park friendly for all families.</p>
+        </div>
+      </div>
+
+      <aside class="feature" id="booking">
+        <h3>Book a visit / party</h3>
+        <form id="bookingForm" onsubmit="return handleBooking(event)">
+          <div class="field">
+            <label>Name</label>
+            <input required id="name" placeholder="Your full name" />
+          </div>
+          <div class="field">
+            <label>Contact phone or email</label>
+            <input required id="contact" placeholder="Phone or email" />
+          </div>
+          <div class="field">
+            <label>Date</label>
+            <input required id="date" type="date" />
+          </div>
+          <div class="field">
+            <label>Type</label>
+            <select id="type">
+              <option>Family visit</option>
+              <option>Birthday party</option>
+              <option>School/Group booking</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Notes</label>
+            <textarea id="notes" rows="3" placeholder="Any special requests"></textarea>
+          </div>
+          <button class="book-btn" type="submit">Request booking</button>
+          <div id="bookingResult" style="margin-top:10px;color:var(--brand)"></div>
+        </form>
+      </aside>
+    </section>
+
+    <section id="contact" style="margin-top:18px">
+      <h2>Contact us</h2>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">
+        <div style="flex:1;min-width:260px;background:var(--card);padding:12px;border-radius:10px;box-shadow:var(--shadow)">
+          <strong>Address</strong>
+          <div style="color:var(--muted);margin-top:6px">Queens Park Drive, Main City</div>
+          <div style="margin-top:12px"><strong>Phone</strong><div style="color:var(--muted)">+250 79 999 0000</div></div>
+          <div style="margin-top:12px"><strong>Email</strong><div style="color:var(--muted)">info@queensparkent.com</div></div>
+        </div>
+        <div style="flex:1;min-width:260px;background:var(--card);padding:12px;border-radius:10px;box-shadow:var(--shadow)">
+          <strong>Opening Hours</strong>
+          <div style="color:var(--muted);margin-top:6px">Daily 8:00 AM — 8:00 PM</div>
+          <div style="margin-top:12px"><strong>Follow</strong>
+            <div style="display:flex;gap:8px;margin-top:6px"><a href="#">Instagram</a> <a href="#">Facebook</a> <a href="#">X</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top:28px;text-align:center">
+      <small>&copy; <span id="year"></span> Queens Park Entertainment — All rights reserved.</small>
+    </footer>
+  </div>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // carousel
+    (function(){
+      const slides = document.getElementById('slides');
+      const total = slides.children.length;
+      let index = 0;
+      document.getElementById('prev').addEventListener('click',()=>{ index = (index-1+total)%total; update();});
+      document.getElementById('next').addEventListener('click',()=>{ index = (index+1)%total; update();});
+      let autoplay = setInterval(()=>{ index = (index+1)%total; update(); },4000);
+      function update(){ slides.style.transform = `translateX(-${index*100}%)`; }
+      // pause on hover
+      const carousel = document.querySelector('.carousel');
+      carousel.addEventListener('mouseenter',()=>clearInterval(autoplay));
+      carousel.addEventListener('mouseleave',()=>autoplay = setInterval(()=>{ index = (index+1)%total; update(); },4000));
+    })();
+
+    // booking handler (demo-only)
+    function handleBooking(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const date = document.getElementById('date').value;
+      const type = document.getElementById('type').value;
+      const notes = document.getElementById('notes').value.trim();
+      if(!name || !contact || !date){
+        showResult('Please fill name, contact and date.');
+        return false;
+      }
+      // In a real site send this to server. Here we show a friendly confirmation.
+      showResult(`Thanks ${name}! Your request for ${type} on ${date} has been received. We'll contact you at ${contact}.`);
+      document.getElementById('bookingForm').reset();
+      return false;
+    }
+    function showResult(text){
+      const el = document.getElementById('bookingResult');
+      el.textContent = text;
+    }
+
+    // small accessibility: allow Enter on controls
+    document.querySelectorAll('.control').forEach(c=>{ c.tabIndex=0; c.addEventListener('keydown',(e)=>{ if(e.key === 'Enter') c.click(); })});
+  </script>
+</body>
+</html>
